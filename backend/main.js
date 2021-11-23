@@ -84,6 +84,22 @@ let a = [
 //   res.json(a[index])
 // });
 
+app.delete("/todos/:id", (req, res) => {
+  let id = Number(req.params.id)
+
+  let index = a.findIndex((item)=> item.id === id)
+  if (index === -1) {
+    return res.status(404).json({ message: "not found" })
+  }
+  const deletedItem = a[index] 
+  a.splice(index, 1)
+  res.json({
+  message: "deleted",
+  data: deletedItem
+})
+});
+
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });
