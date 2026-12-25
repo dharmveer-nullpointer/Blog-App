@@ -66,6 +66,7 @@ const cookieOptions = {
 export function startApi(
   port = Number(process.env.BLOG_API_PORT || 4310),
   onListen,
+  host = "127.0.0.1",
 ) {
   const app = express();
   app.disable("x-powered-by");
@@ -172,10 +173,13 @@ export function startApi(
             : error.message,
       });
   });
-  return app.listen(port, "127.0.0.1", onListen);
+  return app.listen(port, host, onListen);
 }
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-)
-  startApi();
+) {
+  const port = Number(process.env.PORT || process.env.BLOG_API_PORT || 4310);
+  const defaultHost = process.env.RENDER === "true" ? "0.0.0.0" : "127.0.0.1";
+  startApi(port, undefined, process.env.BLOG_API_HOST || defaultHost);
+}

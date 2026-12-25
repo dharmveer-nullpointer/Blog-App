@@ -41,6 +41,24 @@ npm start
 
 डेटाबेस और पासवर्ड Git से बाहर रखे जाते हैं। बैकअप के लिए सर्वर रोककर पूरी डेटा डायरेक्टरी की प्रति लें। रीस्टार्ट पर आपकी पोस्ट और कवर उसी डेटाबेस से खुलते हैं।
 
+### Vercel पर frontend और Render पर backend
+
+Render में अपनी Node.js Web Service की **Settings → Build & Deploy** में ये मान रखें। मुख्य डायरेक्टरी का `build` कमांड Next.js चलाता है। Express सर्विस को केवल उसके अपने पैकेज चाहिए।
+
+| Render सेटिंग | मान |
+| --- | --- |
+| Root Directory | `backend` |
+| Build Command | `npm ci` |
+| Start Command | `npm start` |
+| Health Check Path | `/api/stories` |
+
+1. Render में `NODE_ENV=production` और नया निजी `BLOG_ADMIN_PASSWORD` सेट करें। SQLite के लिए [persistent disk](https://render.com/docs/disks) जोड़ें और उसका माउंट पाथ व `BLOG_DATA_DIR` दोनों `/var/data` रखें। Render के Free प्लान पर डिस्क उपलब्ध नहीं है और रीस्टार्ट या रीडिप्लॉय पर लोकल डेटा मिट सकता है। ऐप Render का `PORT` लेकर `0.0.0.0` पर सुनता है। दूसरे होस्ट पर ज़रूरत के अनुसार `BLOG_API_HOST` सेट करें।
+2. बैकएंड के HTTPS पते पर `/api/stories` खोलें। पोस्ट की JSON सूची मिलनी चाहिए।
+3. Vercel में Root Directory `frontend` रखें। `BLOG_API_ORIGIN` में बैकएंड का पूरा HTTPS पता दें, जैसे `https://api.example.com`। पते के अंत में `/api` जोड़ने का काम ऐप करता है। यह सेटिंग बिल्ड और रनटाइम दोनों में चाहिए। इसे बदलने पर frontend को दोबारा deploy करें।
+4. वेबसाइट पर `/admin` से एक पोस्ट पब्लिश करें और उसका लिंक दूसरे ब्राउज़र में खोलकर जाँचें।
+
+एक सर्वर वाले सेटअप में `BLOG_API_ORIGIN` खाली रखें। इस स्थिति में मुख्य डायरेक्टरी से `npm start` पर Express और Next.js साथ शुरू होते हैं।
+
 ## डिज़ाइन और जाँच
 
 [कवर आर्ट](frontend/public/art/) बिल्ट-इन ImageGen से तैयार किया गया और WebP में सेव किया गया है। चार कवर के प्रॉम्प्ट में काले स्टूडियो में रिब्ड कोबाल्ट गाँठ, पेट्रोल-टील बेस पर पारदर्शी कीकैप, नारंगी अकॉर्डियन पेपर फ़ोल्ड और लैवेंडर स्टूडियो में क्रोम एस्टरिस्क के क्लोज़-अप माँगे गए थे।

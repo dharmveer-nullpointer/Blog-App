@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { readJournal } from "@/lib/server";
 import CoverImage from "@/components/CoverImage";
 import { dateLabel } from "@/lib/journal";
@@ -7,7 +8,16 @@ import { Bookmark } from "@/components/Saved";
 import { ArticleBody } from "@/components/Stories";
 
 async function storyFor(params) {
-  return readJournal("/" + encodeURIComponent((await params).slug));
+  const { slug } = await params;
+  // Next can pass a percent-encoded path segment on direct page loads.
+  let titleSlug;
+  try {
+    titleSlug = decodeURIComponent(slug);
+  } catch {
+    notFound();
+  }
+  if (!/^[\p{L}\p{M}\p{N}-]+$/u.test(titleSlug)) notFound();
+  return readJournal("/" + encodeURIComponent(titleSlug));
 }
 export async function generateMetadata({ params }) {
   const s = await storyFor(params);
