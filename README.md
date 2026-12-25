@@ -1,111 +1,52 @@
-# Blog App
+# Offset Journal
 
-A work-in-progress full-stack blog application. This project is in its **early stages** and is being used as a learning exercise for building with Next.js and Express.js.
+Offset एक सिंगल-एडमिन ब्लॉग ऐप है। इसमें Next.js का रीडर इंटरफ़ेस, Express API और SQLite डेटाबेस है। हिंदी और अंग्रेज़ी दोनों में पोस्ट लिखी जा सकती हैं।
 
-> **Note:** This project is incomplete. The core blog functionality has not been implemented yet. The current codebase contains the initial project scaffolding and some experimental API work.
+## लोकल सेटअप
 
-## Current State
-
-### Frontend
-
-- Bootstrapped with [Next.js](https://nextjs.org/) (v16) using `create-next-app`
-- Styled with [Tailwind CSS](https://tailwindcss.com/) (v4)
-- Currently contains the **default Next.js starter page** — no custom blog UI has been built yet
-
-### Backend
-
-- Basic [Express.js](https://expressjs.com/) (v5) server running on port 3000
-- A single active API endpoint:
-  - `DELETE /todos/:id` — deletes an item from a hardcoded in-memory array
-- Several other endpoints (`GET`, `POST`, `PUT`) are commented out as experiments
-- No database connection — data is stored in a hardcoded array
-
-## Tech Stack
-
-| Layer    | Technology              |
-| -------- | ----------------------- |
-| Frontend | Next.js 16, React 19   |
-| Styling  | Tailwind CSS 4          |
-| Backend  | Express.js 5, Node.js  |
-
-## Project Structure
-
-```
-Blog-App/
-├── backend/
-│   ├── main.js          # Express server with a basic DELETE endpoint
-│   └── package.json
-├── frontend/
-│   ├── app/
-│   │   ├── page.js      # Default Next.js starter page
-│   │   ├── layout.js    # Root layout
-│   │   └── globals.css  # Global styles with Tailwind
-│   ├── public/          # Static assets (default SVGs)
-│   ├── next.config.mjs
-│   └── package.json
-└── README.md
-```
-
-## Installation
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- npm
-
-### Setup
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/Yuki-Sn0ww/Blog-App.git
-   cd Blog-App
-   ```
-
-2. **Install backend dependencies**
-
-   ```bash
-   cd backend
-   npm install
-   ```
-
-3. **Install frontend dependencies**
-
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-
-## Usage
-
-### Start the backend
+Node.js 22.13 या नया संस्करण और npm चाहिए। रिपॉज़िटरी की मुख्य डायरेक्टरी में चलाएँ।
 
 ```bash
-cd backend
-node main.js
-```
-
-The server will run at `http://localhost:3000`.
-
-### Start the frontend
-
-```bash
-cd frontend
+npm run setup
 npm run dev
 ```
 
-The Next.js dev server will run at `http://localhost:3001` (or the next available port).
+[ब्लॉग](http://localhost:3000) और [Writer’s studio](http://localhost:3000/admin) एक ही सर्वर पते से खुलते हैं। पहला स्टार्ट चार संपादन योग्य नमूना पोस्ट और एक रैंडम एडमिन पासवर्ड बनाता है। पासवर्ड स्थानीय फ़ाइल `backend/data/admin-password.txt` में मिलेगा। अपना पासवर्ड इस्तेमाल करने के लिए सर्वर शुरू करने से पहले `BLOG_ADMIN_PASSWORD` सेट करें। पासवर्ड बदलने के बाद सर्वर रीस्टार्ट करें और दोबारा साइन इन करें।
 
-## Future Improvements
+## रोज़ पोस्ट लिखना
 
-- [ ] Build the blog UI (create, read, update, delete posts)
-- [ ] Connect the frontend to the backend API
-- [ ] Add a database (e.g., MongoDB or PostgreSQL) for persistent storage
-- [ ] Implement user authentication
-- [ ] Create proper blog-related API routes (`/posts`, `/comments`, etc.)
-- [ ] Add form validation and error handling
-- [ ] Deploy to a hosting platform
+1. **Writer’s studio → New story** खोलें। शीर्षक और लेख लिखें। हर नए पैराग्राफ़ से पहले एक खाली लाइन छोड़ें। सेक्शन हेडिंग के लिए पंक्ति की शुरुआत `## ` से करें।
+2. लेखक और टॉपिक चुनें या अपना टॉपिक लिखें। एक तैयार कवर चुनें या JPG, PNG या WebP इमेज अपलोड करें। अपलोड की सीमा 3 MB है।
+3. **Preview** में लेआउट देखें। **Save draft** अधूरी पोस्ट को निजी रखता है। **Publish story** दबाने पर ऐप पोस्ट का पेज बनाता है और उसे जर्नल में दिखाता है। सारांश खाली छोड़ने पर लेख की शुरुआती पंक्तियाँ इस्तेमाल होती हैं।
+4. मुख्य फ़ीचर के लिए **Feature on the homepage** चुनें। स्टूडियो से प्रकाशित पोस्ट संपादित की जा सकती है, वापस ड्राफ़्ट में ले जाई जा सकती है या हटाई जा सकती है। शीर्षक बदलने पर प्रकाशित लिंक स्थिर रहता है।
 
-## Author
+पाठक टॉपिक से पोस्ट छाँट सकते हैं, सर्च खोलने के लिए Ctrl/Cmd + K इस्तेमाल कर सकते हैं और बुकमार्क से इस ब्राउज़र की रीडिंग लिस्ट बना सकते हैं।
 
-**Dhami** — [@Yuki-Sn0ww](https://github.com/Yuki-Sn0ww)
+## प्रोडक्शन
+
+```bash
+npm run setup
+npm run build
+npm start
+```
+
+एक Node.js होस्ट और स्थायी डिस्क इस्तेमाल करें। सार्वजनिक होस्ट पर Next.js के आगे HTTPS लगाएँ। प्रोडक्शन में एडमिन सेशन कुकी पर Secure फ़्लैग सेट होता है। API केवल लोकल लूपबैक पते पर सुनता है। Next.js उसके लिए `/api` रूट उपलब्ध कराता है।
+
+| सेटिंग | उपयोग |
+| --- | --- |
+| `PORT` | वेबसाइट पोर्ट, डिफ़ॉल्ट 3000 |
+| `BLOG_API_PORT` | आंतरिक Express पोर्ट, डिफ़ॉल्ट 4310। बदलाव के लिए बिल्ड और स्टार्ट पर एक ही मान रखें। |
+| `BLOG_DATA_DIR` | डेटाबेस, अपलोड और जनरेटेड पासवर्ड की स्थायी डायरेक्टरी। डिफ़ॉल्ट `backend/data` है। |
+| `BLOG_ADMIN_PASSWORD` | सर्वर के वातावरण से दिया गया निजी स्टूडियो पासवर्ड। इसे सेट करने पर जनरेटेड पासवर्ड की जगह यही इस्तेमाल होता है। |
+
+डेटाबेस और पासवर्ड Git से बाहर रखे जाते हैं। बैकअप के लिए सर्वर रोककर पूरी डेटा डायरेक्टरी की प्रति लें। रीस्टार्ट पर आपकी पोस्ट और कवर उसी डेटाबेस से खुलते हैं।
+
+## डिज़ाइन और जाँच
+
+[कवर आर्ट](frontend/public/art/) बिल्ट-इन ImageGen से तैयार किया गया और WebP में सेव किया गया है। चार कवर के प्रॉम्प्ट में काले स्टूडियो में रिब्ड कोबाल्ट गाँठ, पेट्रोल-टील बेस पर पारदर्शी कीकैप, नारंगी अकॉर्डियन पेपर फ़ोल्ड और लैवेंडर स्टूडियो में क्रोम एस्टरिस्क के क्लोज़-अप माँगे गए थे।
+
+```bash
+npm test
+npm run lint
+npm run build
+```
